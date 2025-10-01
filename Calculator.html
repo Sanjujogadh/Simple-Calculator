@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator (Class Basics)</title>
+</head>
+<body>
+  <!-- Heading -->
+  <h1>Simple Calculator</h1>
+
+  <!-- Inputs for the two numbers -->
+  <label>
+    First number:
+    <input id="num1" type="number">
+  </label>
+  <br><br>
+
+  <label>
+    Second number:
+    <input id="num2" type="number">
+  </label>
+  <br><br>
+
+  <!-- Choose an operator ( + - * / ) -->
+  <label>
+    Operator:
+    <select id="op">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+    </select>
+  </label>
+  <br><br>
+
+  <!-- Button to calculate -->
+  <button onclick="calculate()">Calculate</button>
+
+  <!-- Where we will show the answer -->
+  <p id="result">Result: </p>
+
+  <!-- Very simple JavaScript using ONLY class topics -->
+  <script>
+    // This function runs when the button is clicked
+    function calculate() {
+      // 1) Read values from inputs
+      // document.getElementById(...) selects an HTML element by its id
+      // .value gives us the text/number typed by the user (as a string)
+      let aText = document.getElementById("num1").value;
+      let bText = document.getElementById("num2").value;
+      let op    = document.getElementById("op").value;
+
+      // 2) Convert the input text to numbers
+      // Number(...) turns a string like "12.5" into the number 12.5
+      let a = Number(aText);
+      let b = Number(bText);
+
+      // 3) Prepare a variable to store the answer
+      let ans;
+
+      // 4) Use operators with if/else to decide what to do
+      if (op === "+") {
+        ans = a + b;          // addition operator
+      } else if (op === "-") {
+        ans = a - b;          // subtraction operator
+      } else if (op === "*") {
+        ans = a * b;          // multiplication operator
+      } else if (op === "/") {
+        // extra safety: avoid dividing by zero
+        if (b === 0) {
+          ans = "Cannot divide by zero";
+        } else {
+          ans = a / b;        // division operator
+        }
+      } else {
+        ans = "Invalid operator";
+      }
+
+      // 5) Show the result on the page
+      // .innerText sets the visible text inside the <p id="result">
+      document.getElementById("result").innerText = "Result: " + ans;
+    }
+  </script>
+</body>
+</html>
